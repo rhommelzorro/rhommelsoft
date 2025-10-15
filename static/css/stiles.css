@@ -1,0 +1,239 @@
+/* 🔹 Estilos Generales */
+body {
+    font-family: 'Roboto', sans-serif;
+    line-height: 1.6;
+    background-color: #f8f9fa;
+    margin: 0;
+    padding: 0;
+}
+
+h1, h2, h5, p {
+    font-weight: bold;
+    color: #0056b3 !important;
+
+}
+
+.bg-primary {
+    background-color: #0056b3 !important;
+}
+
+.text-white {
+    color: #ffffff !important;
+}
+
+/* 🔹 Navbar */
+.navbar-brand {
+    font-size: 1.8rem;
+    font-weight: bold;
+}
+
+.nav-link {
+    font-size: 1rem;
+    margin-right: 1rem;
+}
+
+.nav-link:hover {
+    text-decoration: underline;
+}
+
+/* 🔹 Sección de Inicio */
+.bg-image {
+    background: url('/static/images/Rhommelsoft_Logo.jpg') no-repeat center center/cover;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 0;
+}
+
+#home .container {
+    background-color: rgba(255, 255, 255, 0.7);
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+/* 🔹 Estilo del logo */
+.logo-img {
+    max-width: 100%;
+    height: auto;
+    max-height: 250px;
+    border-radius: 10px;
+    border: 3px solid #0d6efd;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.logo-img:hover {
+    transform: scale(1.05);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.3);
+}
+
+/* 🔹 Responsive */
+@media (max-width: 768px) {
+    .bg-image {
+        text-align: center;
+    }
+
+    .logo-img {
+        max-height: 150px;
+    }
+
+    header .container {
+        padding: 1rem;
+    }
+
+    .nav-link {
+        margin-right: 0;
+    }
+}
+
+/* 🔹 Sección de Servicios */
+#services .card {
+    border: none;
+    transition: transform 0.3s ease-in-out;
+}
+
+#services .card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+#services i {
+    color: #0056b3;
+}
+
+/* 🔹 Efecto de elevación y sombra en las tarjetas del portfolio */
+#portfolio .card {
+    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+    will-change: transform, box-shadow; /* Optimización para mejorar el rendimiento */
+}
+
+/* 🔹 Eleva la tarjeta suavemente al pasar el cursor */
+#portfolio .card:hover {
+    transform: translateY(-5px); /* Elevación más natural */
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15); /* Sombra más sutil para realismo */
+}
+
+/* 🔹 Sección de Testimonios */
+#testimonials blockquote {
+    font-size: 1.2rem;
+    font-style: italic;
+    margin: 0 auto;
+    max-width: 700px;
+}
+
+.carousel-control-prev-icon,
+.carousel-control-next-icon {
+    background-color: #0056b3;
+    border-radius: 50%;
+}
+
+/* 🔹 Sección de Contacto */
+#contact form {
+    background: #ffffff;
+    padding: 2rem;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* 🔹 Footer */
+footer a {
+    text-decoration: none;
+    font-size: 12px;
+    margin-left: 100px;
+}
+
+footer a:hover {
+    text-decoration: underline;
+    
+}
+
+/* 🔹 Enlace de Correo Flotante */
+.email-link-container {
+    position: fixed;
+    top: 40%;
+    right: -130px;
+    width: 200px;
+    height: 50px;
+    transition: right 0.3s ease-in-out, opacity 0.3s ease-in-out;
+    opacity: 0;
+}
+
+.email-link-container:hover {
+    right: 0;
+    opacity: 1;
+}
+
+.email-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    height: 100%;
+    background-color: #007bff;
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 10px 0 0 10px;
+    box-shadow: -2px 2px 10px rgba(0, 0, 0, 0.2);
+    transition: background-color 0.3s ease;
+}
+
+.email-link:hover {
+    background-color: #0056b3;
+}
+
+/* 🔹 Ajustar Tamaño del Logo */
+.logo-img {
+    max-width: 350px;
+    height: auto;
+    transition: transform 0.3s ease-in-out;
+}
+
+.logo-img:hover {
+    transform: scale(1.1);
+}
+
+/* 🔹 Ajustar Tamaño del Texto */
+.display-3 {
+    font-size: 3.5rem;
+}
+
+.fs-4 {
+    font-size: 1.5rem;
+}
+
+/* 🔹 Ajustar las Cards del Portfolio */
+#portfolio .col {
+    margin-top: 15px;
+}
+
+/* 🔹 Ajustar iframe */
+.iframe-adjust {
+    margin-top: -150px;
+}
+
+/* 🔹 Botones Animados */
+.btn-custom {
+    background-color: #007bff;
+    border: none;
+    transition: background-color 0.3s ease-in-out, transform 0.2s ease-in-out;
+}
+
+.btn-custom:hover {
+    background-color: #0056b3;
+    transform: scale(1.05);
+}
+.visit-counter {
+    font-size: 1rem;
+    font-weight: bold;
+    color: #ffffff;
+    background: #007bff;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+    display: inline-block;
+}

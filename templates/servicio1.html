@@ -1,0 +1,80 @@
+{% extends "base.html" %} {% block content %}
+<style>
+  /* Estilos personalizados */
+  .service-container {
+    background-color: #ffffff;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    margin-top: 50px;
+    margin-bottom: 50px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .service-container:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+  }
+
+  h2.text-primary {
+    font-size: 2.5rem;
+    font-weight: bold;
+    margin-bottom: 20px;
+    color: #007bff !important;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+  }
+
+  p.text-muted {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: #6c757d !important;
+    margin-bottom: 20px;
+  }
+
+  p strong {
+    color: #0056b3;
+    font-weight: bold;
+  }
+
+  .btn-secondary {
+    background-color: #6c757d;
+    border: none;
+    padding: 10px 25px;
+    font-size: 1rem;
+    border-radius: 8px;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+  }
+
+  .btn-secondary:hover {
+    background-color: #5a6268;
+    transform: scale(1.05);
+  }
+
+  .fw-bold.text-secondary {
+    font-size: 1.2rem;
+    color: #6c757d !important;
+    margin-top: 20px;
+    font-style: italic;
+  }
+</style>
+<div class="container service-container text-center">
+  <br /><br /><br /><br /><br /><br />
+  <h2 class="text-primary">Programación y Apoyo Informático</h2>
+  <p class="text-muted">
+    Ofrecemos soluciones de software personalizadas para empresas y
+    particulares. Desarrollamos aplicaciones eficientes y escalables para cubrir
+    tus necesidades. Además, brindamos soporte técnico y consultoría para
+    optimizar tus sistemas informáticos.
+  </p>
+  <p>
+    Nos especializamos en <strong>automatización de procesos</strong>,
+    <strong>gestión de bases de datos</strong> y
+    <strong>desarrollo de software a medida</strong>.
+  </p>
+  <p class="fw-bold text-secondary">
+    ¡Esperamos colaborar contigo pronto y ayudarte a potenciar tu negocio!
+  </p>
+  <a href="{{ url_for('index') }}" class="btn btn-secondary mt-3">Volver</a>
+</div>
+<br /><br /><br /><br /><br /><br />
+{% endblock %}

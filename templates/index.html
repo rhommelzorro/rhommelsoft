@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rhommelsoft - Programación y Soluciones Digitales</title>
+
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <!-- Bootstrap Icons -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css"
+      rel="stylesheet"
+    />
+    <!-- Estilos personalizados -->
+    <link rel="stylesheet" href="/static/css/styles.css" />
+    <!-- Favicon -->
+    <link
+      rel="icon"
+      type="image/png"
+      href="{{ url_for('static', filename='Rhommelsoft_Logo.ico') }}"
+    />
+    <!DOCTYPE html>
+    <html lang="es">
+      <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Rhommelsoft - Programación y Soluciones Digitales</title>
+
+        <!-- Bootstrap CSS -->
+        <link
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+          rel="stylesheet"
+        />
+        <!-- Bootstrap Icons -->
+        <link
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css"
+          rel="stylesheet"
+        />
+        <!-- Estilos personalizados -->
+        <link
+          rel="stylesheet"
+          href="{{ url_for('static', filename='css/styles.css') }}"
+        />
+        <link
+          rel="icon"
+          type="image/png"
+          href="{{ url_for('static', filename='Rhommelsoft_Logo.ico') }}"
+        />
+
+        <style>
+          /* Ajuste global para todas las secciones */
+          section {
+            min-height: 100vh; /* Al menos el alto de la pantalla */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 50px 15px;
+            text-align: center;
+          }
+
+          /* Espaciado y distribución refinada */
+          #home {
+            background: rgb(240, 242, 243);
+            color: #007bff;
+          }
+          #services,
+          #testimonials {
+            background: white;
+          }
+          #portfolio,
+          #contact {
+            background: #f8f9fa;
+          }
+
+          @media (max-width: 768px) {
+            section {
+              padding: 30px 10px;
+            }
+          }
+        </style>
+        <!-- Script para visitas -->
+        <script>
+          document.addEventListener("DOMContentLoaded", function () {
+            fetch("/get_visits")
+              .then((response) => response.json())
+              .then((data) => {
+                document.getElementById("visit-count").innerText = data.visits;
+              })
+              .catch((error) =>
+                console.error("Error obteniendo visitas:", error)
+              );
+          });
+        </script>
+
+        <!-- Estilos inline para el email-tab (puedes moverlos luego a un CSS externo) -->
+        <style>
+          /* Contenedor del enlace */
+          .email-tab {
+            position: fixed;
+            top: 40%;
+            right: -130px;
+            width: 200px;
+            height: 50px;
+            background-color: #007bff;
+            color: white;
+            text-align: center;
+            line-height: 50px;
+            border-radius: 10px 0 0 10px;
+            font-size: 16px;
+            font-weight: bold;
+            transition: right 0.3s ease-in-out;
+            box-shadow: -2px 2px 10px rgba(0, 0, 0, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 0 15px;
+            z-index: 1050;
+          }
+          .email-tab a {
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+          }
+          .email-tab:hover {
+            background-color: #0056b3;
+          }
+        </style>
+      </head>
+      <body>
+        <!-- Email Tab -->
+        <div class="email-tab" id="emailTab">
+          <a href="mailto:rhommel2022@gmx.es">
+            <i class="bi bi-envelope-fill"></i> Email
+          </a>
+        </div>
+        <script>
+          const emailTab = document.getElementById("emailTab");
+          emailTab.addEventListener("mouseenter", function () {
+            this.style.right = "0";
+          });
+          emailTab.addEventListener("mouseleave", function () {
+            this.style.right = "-130px";
+          });
+        </script>
+
+        <!-- Navbar -->
+        <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+          <div class="container-fluid">
+            <a class="navbar-brand" href="#">Rhommelsoft</a>
+            <button
+              class="navbar-toggler"
+              type="button"
+              data-bs-toggle="collapse"
+              data-bs-target="#navbarNav"
+              aria-controls="navbarNav"
+              aria-expanded="false"
+              aria-label="Toggle navigation"
+            >
+              <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+              <ul class="navbar-nav ms-auto">
+                <li class="nav-item">
+                  <a class="nav-link" href="#home">Home</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="#services">Servicios</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="#portfolio">Trabajos</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="#testimonials">Opiniones</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="#contact">Contacto</a>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </nav>
+
+        <!-- Sección de Inicio -->
+        <header
+          id="home"
+          class="d-flex align-items-center"
+          style="
+            background: rgb(240, 242, 243);
+            color: #007bff;
+            text-align: center;
+            margin-top: 100px;
+          "
+        >
+          <div class="container">
+            <div class="row align-items-center">
+              <!-- Logo -->
+              <div class="col-md-4 text-center">
+                <img
+                  src="/static/images/Rhommelsoft_Logo.jpg"
+                  alt="Rhommelsoft Logo"
+                  class="img-fluid logo-img"
+                  style="
+                    max-width: 350px;
+                    border-radius: 10px;
+                    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+                    transition: transform 0.3s;
+                  "
+                />
+              </div>
+              <!-- Video y Texto -->
+              <div
+                class="col-md-8 text-center d-flex flex-column align-items-center justify-content-center"
+              >
+                <p class="mb-2">Nuestro logo 2004</p>
+                <video
+                  class="video-container"
+                  width="230"
+                  height="160"
+                  autoplay
+                  loop
+                  muted
+                  playsinline
+                  style="
+                    max-width: 260px;
+                    margin-top: 10px;
+                    border-radius: 10px;
+                    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+                  "
+                >
+                  <source src="/static/video/logo_2004.mp4" type="video/mp4" />
+                  <source
+                    src="/static/video/logo_2004.webm"
+                    type="video/webm"
+                  />
+                  <source src="/static/video/logo_2004.ogg" type="video/ogg" />
+                  Tu navegador no soporta la reproducción de videos.
+                </video>
+                <h1
+                  class="display-4 mt-3"
+                  style="
+                    font-size: 2.8rem;
+                    font-weight: bold;
+                    text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
+                    margin-top: 20px;
+                  "
+                >
+                  ¿Quiénes Somos?
+                </h1>
+                <p class="lead" style="font-size: 1.2rem; margin-top: 10px">
+                  Rhommelsoft: Programación y Soluciones Digitales. Creamos
+                  webs, apps, aplicaciones informáticas, y soluciones en
+                  robótica y automatización digital.
+                </p>
+              </div>
+            </div>
+          </div>
+        </header>
+        <style>
+          /* Hover para tarjetas de servicios */
+          .card {
+            transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+          }
+          .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+          }
+
+          /* Ajustes Responsive */
+          @media (max-width: 768px) {
+            section {
+              padding: 30px 10px;
+            }
+          }
+        </style>
+        <!-- Sección de Servicios -->
+        <section id="services" class="py-5 text-center">
+          <div class="container">
+            <h2 class="mb-4">Nuestros Servicios</h2>
+            <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+              <!-- Tarjeta 1 -->
+              <div class="col">
+                <div class="card h-100">
+                  <div class="card-body">
+                    <i class="bi bi-laptop display-4 mb-3"></i>
+                    <h5 class="card-title">Programación y Apoyo Informático</h5>
+                    <p class="card-text">
+                      Desarrollo de aplicaciones informáticas y soporte técnico
+                      especializado.
+                    </p>
+                    <br />
+                    <a
+                      href="{{ url_for('servicio1') }}"
+                      class="fw-bold text-primary"
+                      >← Ver mas...</a
+                    >
+                  </div>
+                </div>
+              </div>
+              <!-- Tarjeta 2 -->
+              <div class="col">
+                <div class="card h-100">
+                  <div class="card-body">
+                    <i class="bi bi-phone display-4 mb-3"></i>
+                    <h5 class="card-title">Apps y Sitios Web</h5>
+                    <p class="card-text">
+                      Diseño y desarrollo de aplicaciones móviles y páginas web
+                      personalizadas.
+                    </p>
+                    <br />
+                    <a
+                      href="{{ url_for('servicio2') }}"
+                      class="fw-bold text-primary"
+                      >← Ver mas...</a
+                    >
+                  </div>
+                </div>
+              </div>
+              <!-- Tarjeta 3 -->
+              <div class="col">
+                <div class="card h-100">
+                  <div class="card-body">
+                    <i class="bi bi-robot display-4 mb-3"></i>
+                    <h5 class="card-title">
+                      Robótica y Automatización Digital
+                    </h5>
+                    <p class="card-text">
+                      Soluciones avanzadas para la automatización de procesos
+                      industriales y digitales.
+                    </p>
+                    <br />
+                    <a
+                      href="{{ url_for('servicio3') }}"
+                      class="fw-bold text-primary"
+                      >← Ver mas...</a
+                    >
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Sección de Portfolio -->
+        <section id="portfolio" class="py-5 bg-light">
+          <div class="container text-center">
+            <h2 class="mb-4">Algunos de Nuestros Trabajos</h2>
+            <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+              <!-- Proyecto 1 -->
+              <div class="col">
+                <div class="card h-100 shadow-lg border-0 rounded-4">
+                  <img
+                    src="/static/images/proyecto1.jpeg"
+                    class="card-img-top rounded-top-4"
+                    alt="Proyecto 1"
+                  />
+                  <div class="card-body text-center">
+                    <h5 class="card-title fw-bold">Mario Romero Transportes</h5>
+                    <p class="card-text text-muted">
+                      Descubre más sobre nuestros trabajos y servicios en
+                      nuestra página web.
+                    </p>
+                    <a
+                      href="https://mariotransportes.pythonanywhere.com/"
+                      target="_blank"
+                      class="btn btn-primary btn-custom"
+                      >Ir a página</a
+                    >
+                  </div>
+                </div>
+              </div>
+              <!-- Proyecto 2 -->
+              <div class="col">
+                <div class="card h-100 shadow-lg border-0 rounded-4">
+                  <img
+                    src="/static/images/proyecto2.jpeg"
+                    class="card-img-top rounded-top-4"
+                    alt="Proyecto 2"
+                  />
+                  <div class="card-body text-center">
+                    <h5 class="card-title fw-bold">
+                      Alex Proyectos y Reformas
+                    </h5>
+                    <p class="card-text text-muted">
+                      Descubre más sobre nuestros trabajos y reformas en nuestra
+                      página web.
+                    </p>
+                    <a
+                      href="https://alexproyectosyreformas.pythonanywhere.com/"
+                      target="_blank"
+                      class="btn btn-primary btn-custom"
+                      >Ir a página</a
+                    >
+                  </div>
+                </div>
+              </div>
+              <!-- Proyecto 3 -->
+              <div class="col">
+                <div class="card h-100 shadow-lg border-0 rounded-4">
+                  <img
+                    src="/static/images/proyecto3.jpeg"
+                    class="card-img-top rounded-top-4"
+                    alt="Proyecto 3"
+                  />
+                  <div class="card-body text-center">
+                    <h5 class="card-title fw-bold">Masajes Chary</h5>
+                    <p class="card-text text-muted">
+                      Descubre más sobre nuestros servicios en nuestra página
+                      web.
+                    </p>
+                    <a
+                      href="https://masajeschary.pythonanywhere.com/"
+                      target="_blank"
+                      class="btn btn-primary btn-custom"
+                      >Ir a página</a
+                    >
+                  </div>
+                </div>
+              </div>
+              <!-- Proyecto 4 -->
+              <div class="col">
+                <div class="card h-100 shadow-lg border-0 rounded-4">
+                  <img
+                    src="/static/images/proyecto4.jpeg"
+                    class="card-img-top rounded-top-4"
+                    alt="Proyecto 4"
+                  />
+                  <div class="card-body text-center">
+                    <h5 class="card-title fw-bold">
+                      Cerrajeria Ferreteria Las Suertes
+                    </h5>
+                    <p class="card-text text-muted">
+                      Descubre más sobre nuestros servicios y venta de productos
+                      en nuestra página web.
+                    </p>
+                    <a
+                      href="https://cerrajeriaferreterialassuertes.pythonanywhere.com/"
+                      target="_blank"
+                      class="btn btn-primary btn-custom"
+                      >Ir a página</a
+                    >
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <style>
+          /* 🔹 Sección de Opiniones - Estilo Mejorado */
+          #testimonials {
+            background: #f8f9fa;
+            padding: 100px 0;
+          }
+
+          #testimonials h2 {
+            font-size: 2.8rem;
+            font-weight: bold;
+            color: #007bff;
+            margin-bottom: 40px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+          }
+
+          /* 🔹 Bloques de Testimonios */
+          .blockquote {
+            font-size: 1.6rem;
+            font-style: italic;
+            color: #333;
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+          }
+
+          .blockquote:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+          }
+
+          /* 🔹 Footer del Testimonio */
+          .blockquote-footer {
+            font-size: 1.3rem;
+            color: #555;
+            margin-top: 15px;
+            font-weight: bold;
+          }
+
+          /* 🔹 Botones de Carrusel */
+          .carousel-control-prev-icon,
+          .carousel-control-next-icon {
+            filter: invert(100%);
+            width: 50px;
+            height: 50px;
+          }
+
+          /* 🔹 Ajustes Responsive */
+          @media (max-width: 768px) {
+            #testimonials {
+              padding: 70px 20px;
+            }
+
+            .blockquote {
+              font-size: 1.3rem;
+              padding: 30px;
+            }
+
+            .blockquote-footer {
+              font-size: 1.1rem;
+            }
+          }
+        </style>
+        <!-- Sección de Opiniones -->
+        <section id="testimonials" class="py-5">
+          <div class="container text-center">
+            <h2 class="mb-4">Opiniones de Nuestros Clientes</h2>
+            <div
+              id="carouselTestimonials"
+              class="carousel slide"
+              data-bs-ride="carousel"
+            >
+              <div class="carousel-inner">
+                <div class="carousel-item active">
+                  <blockquote class="blockquote">
+                    <p class="mb-0">
+                      "Excelente servicio y atención al cliente. ¡Muy
+                      recomendados!"
+                    </p>
+                    <br />
+                    <footer class="blockquote-footer">Mario Romero</footer>
+                  </blockquote>
+                </div>
+                <div class="carousel-item">
+                  <blockquote class="blockquote">
+                    <p class="mb-0">
+                      "Muy buen servicio, preciso y excelente trabajo de
+                      difusión."
+                    </p>
+                    <br />
+                    <footer class="blockquote-footer">Masajes Chary</footer>
+                  </blockquote>
+                </div>
+              </div>
+              <button
+                class="carousel-control-prev"
+                type="button"
+                data-bs-target="#carouselTestimonials"
+                data-bs-slide="prev"
+              >
+                <span class="carousel-control-prev-icon"></span>
+              </button>
+              <button
+                class="carousel-control-next"
+                type="button"
+                data-bs-target="#carouselTestimonials"
+                data-bs-slide="next"
+              >
+                <span class="carousel-control-next-icon"></span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Sección de Contacto -->
+        <section id="contact">
+          <div class="container">
+            <div class="contact-container">
+              <h2 class="contact-title">Contacto</h2>
+              <!-- Contenedor para React -->
+              <div id="react-contact"></div>
+            </div>
+          </div>
+          <style>
+            /* Estilos para la disposición del formulario y mapa */
+            .contact-grid {
+              display: flex;
+              flex-wrap: wrap;
+              gap: 20px;
+              justify-content: center !important;
+              align-items: flex-start;
+              padding: 20px;
+              color: #0056b3;
+            }
+            .map-container {
+              flex: 1;
+              min-width: 300px;
+              text-align: center;
+            }
+            .contact-form {
+              flex: 1;
+              min-width: 300px;
+              text-align: center;
+            }
+            @media (max-width: 768px) {
+              .contact-grid {
+                flex-direction: column;
+                align-items: center;
+              }
+            }
+          </style>
+          <!-- Script de React para el formulario de contacto -->
+          <script type="text/babel">
+            {% raw %}
+            function Contact() {
+              return (
+                <div className="contact-grid">
+                  {/* Columna 1: Mapa */}
+                  <div className="map-container">
+                    <h3>¿Dónde Estamos?</h3>
+                    <iframe
+                      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3036.2403667636854!2d-3.7037906846068586!3d40.41677597936402!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd422997800e0fbb%3A0xa1f703dc1fc6e120!2sMadrid!5e0!3m2!1ses!2ses!4v1630972762223!5m2!1ses!2ses"
+                      width="100%"
+                      height="300"
+                      style={{ border: "0", borderRadius: "8px" }}
+                      allowFullScreen=""
+                      loading="lazy">
+                    </iframe>
+                  </div>
+                  {/* Columna 2: Formulario */}
+                  <div className="contact-form">
+                    <form method="POST" action="/">
+                      <div className="mb-3">
+                        <label htmlFor="nombre" className="form-label">Nombre</label>
+                        <input type="text" className="form-control" id="nombre" name="nombre" placeholder="Escribe tu nombre" required />
+                      </div>
+                      <div className="mb-3">
+                        <label htmlFor="email" className="form-label">Email</label>
+                        <input type="email" className="form-control" id="email" name="email" placeholder="correo@ejemplo.com" required />
+                      </div>
+                      <div className="mb-3">
+                        <label htmlFor="mensaje" className="form-label">Mensaje</label>
+                        <textarea className="form-control" id="mensaje" name="mensaje" rows="4" placeholder="Escribe tu mensaje aquí..." required></textarea>
+                      </div>
+                      <button type="submit" className="btn btn-primary w-100">Enviar</button>
+                    </form>
+                  </div>
+                </div>
+              );
+            }
+            ReactDOM.render(<Contact />, document.getElementById("react-contact"));
+            {% endraw %}
+          </script>
+        </section>
+
+        <!-- Footer -->
+        <footer class="bg-primary text-white text-center py-4">
+          <p class="mb-0" style="font-size: 1.2rem">
+            &copy; 2025 Rhommelsoft
+            <span class="mx-3">|</span>
+            <a
+              href="https://www.facebook.com/profile.php?id=61573032783546"
+              class="text-white text-decoration-none"
+              target="_blank"
+            >
+              <i class="bi bi-facebook me-2" style="font-size: 1.5rem"></i>
+              Facebook
+            </a>
+            <span class="mx-3">|</span>
+            <a
+              href="mailto:rhommel2022@gmx.es"
+              class="text-white text-decoration-none"
+            >
+              <i class="bi bi-envelope me-2" style="font-size: 1.5rem"></i>
+              Contacto
+            </a>
+          </p>
+          <div class="visit-counter text-center mt-4">
+            <h3>Visitas a la web</h3>
+            <p id="visit-count" class="counter">Cargando...</p>
+          </div>
+        </footer>
+
+        <!-- Scripts: React, Babel y Bootstrap JS -->
+        <script src="https://unpkg.com/react@17/umd/react.development.js"></script>
+        <script src="https://unpkg.com/react-dom@17/umd/react-dom.development.js"></script>
+        <script src="https://unpkg.com/babel-standalone@6/babel.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+      </body>
+    </html>
+  </head>
+</html>
